@@ -1,0 +1,1327 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="images/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aries & Danna — Our Wedding Website</title>
+  <meta name="description" content="Aries and Danna Wedding Website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #6f42c1;
+      --primary-600: #5d36a4;
+      --primary-100: #f3eefe;
+      --bg: #ffffff;
+      --text: #2b2236;
+      --muted: #6b5a7e;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    body.dark-mode {
+      --bg: #1e1e2f;
+      --text: #e0e0e0;
+      --muted: #aaa;
+      --card: #2c2c3a;
+      --shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { 
+      margin: 0; 
+      padding: 0; 
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial; 
+      color: var(--text); 
+      background: var(--bg); 
+      scroll-behavior: smooth; 
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.8); 
+      backdrop-filter: saturate(180%) blur(10px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+    body.dark-mode .nav { background: rgba(40,40,50,.9); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 22px; letter-spacing: .5px; color: var(--primary); }
+    .menu { display: flex; gap: 18px; }
+    .menu a { padding: 8px 12px; border-radius: 999px; }
+    .menu a:hover { background: var(--primary-100); }
+    .hamburger { display: none; }
+
+    /* Dark mode toggle button */
+    #darkModeToggle {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 44vh;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg,#f7f3ff 0%, #ffffff 60%);
+    }
+    body.dark-mode .hero { background: linear-gradient(180deg,#2c2c3a 0%, #1e1e2f 60%); }
+    .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://i.imgur.com/yul53rJ.jpg') center/cover no-repeat scroll;
+  opacity: .15;
+}
+    
+    .hero-card {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(5px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px; max-width: 860px; margin: 40px 0;
+    }
+    body.dark-mode .hero-card { background: rgba(40,40,50,.7); }
+    .names { font-family: "Cormorant Garamond", serif; font-size: 56px; line-height: 1.1; margin: 0; text-align: center; color: var(--primary); }
+    .amp { color: #a792d8; }
+    .date, .venue { text-align: center; margin: 0; }
+    .date { margin: 10px 0 4px; color: var(--muted); }
+    .venue { font-weight: 500; }
+    .cta { margin-top: 18px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      transition: .2s;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 600;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: transparent; }
+    .btn.primary:hover { background: var(--primary-600); }
+    .btn.ghost:hover { background: var(--primary-100); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-title { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 36px; margin: 0 0 16px; color: var(--primary); }
+    .section-sub { margin: 0 0 36px; color: var(--muted); }
+    .grid { display: grid; gap: 24px; }
+    @media (min-width: 900px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .grid.three { grid-template-columns: repeat(3,1fr); }
+    }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    body.dark-mode .card { background: var(--card); }
+
+    /* Gallery */
+    .gallery { display: grid; gap: 12px; grid-template-columns: repeat(2,1fr); }
+    @media(min-width:800px){ .gallery { grid-template-columns: repeat(4,1fr); } }
+    .gallery img { border-radius: 14px; height: 220px; object-fit: cover; }
+
+    /* Entourage */
+    .guests { display: flex; justify-content: center; gap: 60px; max-width: 900px; margin: auto; flex-wrap: wrap; }
+    .column { flex: 1; }
+    .column h3 { text-align: center; color: #d2a62c; margin-bottom: 10px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { margin: 6px 0; text-align: left; }
+
+    /* Footer */
+    footer { padding: 28px 0; border-top: 1px solid #eee; color: #8b7aa3; text-align: center; }
+    body.dark-mode footer { border-top-color: #555; color: #aaa; }
+
+    /* Reveal animation */
+    [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    [data-reveal].visible { opacity: 1; transform: none; }
+
+    /* Countdown */
+    .countdown { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+    .countdown .box { min-width: 72px; text-align: center; background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 10px 8px; box-shadow: var(--shadow); }
+    body.dark-mode .countdown .box { background: #2c2c3a; border-color: #555; }
+    .countdown .num { font-family: "Cormorant Garamond", serif; font-size: 28px; color: var(--primary); font-weight: 600; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, #d8c9ff 30%, #d8c9ff 70%, transparent); margin: 24px 0; }
+    .pill { display: inline-block; background: var(--primary-100); color: var(--primary); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-inner { flex-wrap: wrap; justify-content: space-between; height: auto; padding: 10px 0; }
+      .menu { flex-direction: column; gap: 12px; width: 100%; display: none; margin-top: 10px; }
+      .menu.show { display: flex; }
+      .menu a { text-align: center; padding: 10px; }
+      .hamburger { display: block; font-size: 26px; cursor: pointer; background: none; border: none; color: var(--primary); }
+      .names { font-size: 36px; }
+      .hero-card { padding: 20px; }
+      .grid.two, .grid.three { grid-template-columns: 1fr !important; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      @media(max-width:500px){ .gallery{ grid-template-columns:1fr; } }
+      .guests { flex-direction: column; gap: 20px; }
+      form .grid.two { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+
+<!-- Chiru -->
+<style>
+  .dog-wrapper {
+    position: fixed;
+    top: 137px;  /* moved lower */
+    right: 35px;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .dog-img {
+    width: 60px;
+    cursor: pointer;
+    animation: wag 0.6s infinite alternate;
+    display: block;
+    margin: 0 auto;
+  }
+
+  @keyframes wag {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+  }
+
+  .speech-bubble {
+    position: absolute;
+    top: -80px; /* directly above dog's head */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    font-size: 14px;
+    color: #333;
+    display: none;
+    z-index: 20;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.2);
+    border: 2px solid #444;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -8px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: #fff transparent transparent transparent;
+  }
+
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -10px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #444 transparent transparent transparent;
+  }
+</style>
+
+<!-- Container with dog and bubble -->
+<div class="dog-wrapper">
+  <img class="dog-img" id="dog"
+       src="https://cdn-icons-png.flaticon.com/512/616/616408.png"
+       alt="Dog Head" />
+  <div class="speech-bubble" id="speech"></div>
+</div>
+
+<script>
+  const dog = document.getElementById('dog');
+  const speech = document.getElementById('speech');
+
+  // Messages to show on clicks
+  const messages = [
+    "Hi I’m Chiru!",
+    "Welcome to my <br> Mom & Dad’s <br> Wedding!"
+  ];
+  let msgIndex = 0;
+
+  dog.addEventListener('click', () => {
+    speech.innerHTML = messages[msgIndex];
+    speech.style.display = 'block';
+    setTimeout(() => { speech.style.display = 'none'; }, 10000);
+
+    // Switch to next message for next click
+    msgIndex = (msgIndex + 1) % messages.length;
+  });
+</script>
+
+<!-- Falling Lavender Petals (Slow Fall, Fast Early Fade) -->
+<style>
+  .petal {
+    position: fixed;
+    top: -50px;
+    border-radius: 60% 40% 70% 30% / 50% 70% 30% 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0deg) scale(1);
+      opacity: 0.7;
+      filter: blur(0px);
+    }
+    20% {
+      opacity: 0.4; /* already fading fast */
+      filter: blur(1px);
+    }
+    40% {
+      opacity: 0.2; /* keeps melting */
+      filter: blur(3px);
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg) scale(1);
+      opacity: 0;  /* gone long before bottom */
+      filter: blur(8px);
+    }
+  }
+</style>
+
+<script>
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+
+    // Random horizontal start
+    petal.style.left = Math.random() * window.innerWidth + "px";
+
+    // Small + delicate (8–15px)
+    const size = Math.random() * 7 + 8;
+    petal.style.width = size + "px";
+    petal.style.height = size * 1.6 + "px";
+
+    // Slow fall (12–20s)
+    const duration = Math.random() * 8 + 12;
+    petal.style.animationDuration = duration + "s";
+
+    // Soft lavender gradients
+    const gradients = [
+      "radial-gradient(circle at 30% 20%, #fdf0ff 0%, #e9ccf7 40%, #c8a2c8 70%, #a569bd 100%)",
+      "radial-gradient(circle at 40% 30%, #f5e6ff 0%, #dab6f5 40%, #b57edc 70%, #8e44ad 100%)",
+      "radial-gradient(circle at 25% 25%, #fff0ff 0%, #e5c6ff 40%, #c39bd3 70%, #9b59b6 100%)"
+    ];
+    petal.style.background = gradients[Math.floor(Math.random() * gradients.length)];
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+      petal.remove();
+    }, duration * 1000);
+  }
+
+  // Gentle frequency (1 every 2s)
+  setInterval(createPetal, 2000);
+</script>
+
+<script>
+// Disable right-click
+document.addEventListener("contextmenu", function(e) {
+  e.preventDefault();
+});
+
+// Disable common shortcuts
+document.addEventListener("keydown", function(e) {
+  // CTRL+U (View Source)
+  if (e.ctrlKey && e.key.toLowerCase() === "u") {
+    e.preventDefault();
+  }
+
+  // F12 (DevTools)
+  if (e.key === "F12") {
+    e.preventDefault();
+  }
+
+  // CTRL+SHIFT+I (Inspect)
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "i") {
+    e.preventDefault();
+  }
+
+  // CTRL+SHIFT+J (Console)
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "j") {
+    e.preventDefault();
+  }
+});
+</script>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><a href="#video" onclick="closeMenu()">Aries <span class="amp">&</span> Danna  </a></div>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+      <div class="menu" id="navMenu">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#details" onclick="closeMenu()">Details</a>
+        <a href="#schedule" onclick="closeMenu()">Schedule</a>
+        <a href="#gallery" onclick="closeMenu()">Gallery</a>
+        <a href="#entourage" onclick="closeMenu()">Entourage</a>
+        <a href="#rsvpForm" onclick="closeMenu()">Attendance</a>
+      </div>
+      <button id="darkModeToggle">🌙 Dark Mode</button>
+    </div>
+  </nav>
+
+<!-- Save as index.html and paste into your site where needed -->
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* RESET */
+    * {box-sizing: border-box; margin:0; padding:0;}
+
+    /* HEADER: adjust height as needed (use px or vh) */
+    .video-header {
+      position: relative;
+      width: 100%;
+      min-height: 50vh;      /* fallback height */
+      height: 500px;         /* main height (change to your preference) */
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #000;      /* used while iframe loads or if blocked */
+    }
+
+    /* YouTube iframe wrapper - cover behavior */
+    .video-wrapper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 177.78%; /* 16:9 cover trick */
+      height: 100%;
+      transform: translate(-50%, -50%);
+      border: 0;
+      pointer-events: none; /* prevent accidental youtube controls clicks */
+    }
+
+    /* Fallback background image (if video doesn't autoplay) */
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      filter: blur(0.3px); /* tiny blur to blend with video */
+      z-index: 0;
+    }
+
+    /* overlay so text is readable */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+      z-index: 2;
+    }
+
+    /* Content on top of video */
+    .header-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: #fff;
+      padding: 1rem;
+      max-width: 1100px;
+      width: 100%;
+    }
+    .header-content h1 {
+      font-size: clamp(1.6rem, 3.5vw, 3.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+    .header-content p {
+      font-size: clamp(.95rem, 1.6vw, 1.2rem);
+      margin-bottom: 1rem;
+      opacity: .95;
+    }
+    .btn {
+      display: inline-block;
+      padding: .7rem 1.1rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.95);
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 768px) {
+      .video-header { height: 60vh; min-height: 320px; }
+      .video-wrapper iframe { width: 200%; }
+      .overlay { background: rgba(0,0,0,0.45); }
+    }
+
+    /* optional: prevent big CPU on very small devices by hiding iframe */
+    @media (max-width: 420px) {
+      .video-wrapper iframe { display: none; }
+      .video-fallback { filter: none; }
+    }
+  </style>
+</head>
+<body>
+   <section id="video">
+  <!-- VIDEO HEADER -->
+  <header class="video-header">
+
+    <!-- fallback image (YouTube thumbnail) -->
+    <div class="video-fallback"
+         style="background-image: url('https://img.youtube.com/vi/GujTKi4YUac/maxresdefault.jpg');">
+    </div>
+
+    <!-- YouTube embed (autoplay muted loop). Playlist parameter needed for loop -->
+    <div class="video-wrapper" aria-hidden="true">
+      <iframe
+        src="https://www.youtube.com/embed/GujTKi4YUac?autoplay=1&mute=1&controls=0&rel=0&showinfo=0&modestbranding=1&loop=1&playlist=GujTKi4YUac"
+        title="Video cover"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"></iframe>
+    </div>
+
+    <!-- dark overlay so text is readable -->
+    <div class="overlay"></div>
+
+    <!-- header content (change text, add logo, etc.) -->
+    <div class="header-content">
+      <div style="text-align: center;">
+       <img src="images/logo.png" alt="Logo" style="max-width:160px; margin:0 auto 20px auto; display:block;">
+      </div>
+      <h1>#itinaDANNAparakayARIES</h1>
+      <p>“And now these three remain: faith, hope and love. But the greatest of these is love.”</p>
+      <p>- 1 Corinthians 13:13</p>
+    </div>
+  </header>
+   </section>
+
+  <script>
+    /* Optional: ensure video is muted (some browsers require user gesture to unmute) */
+    (function() {
+      // try to postMessage to set mute (works on many browsers when allowed)
+      const iframe = document.querySelector('.video-wrapper iframe');
+      if (!iframe) return;
+      // try to un-hide pointer events after user interacts so users can open youtube if desired
+      document.addEventListener('click', function handler() {
+        iframe.style.pointerEvents = 'auto';
+        document.removeEventListener('click', handler);
+      });
+
+      // If autoplay blocked and iframe hidden on mobile, fallback image remains visible.
+      // No further action required here.
+    })();
+  </script>
+</body>
+</html>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+        <div class="container hero-card" data-reveal>
+        <p class="pill" style="margin:0 auto 12px">You're Invited</p>
+        <h1 class="names">Aries <span class="amp">&</span> Danna</h1>
+        <p class="date">Saturday, January 10, 2026 • 2:00 PM</p>
+        <p class="venue">Sacred Heart of Jesus Parish</p>
+        <div class="countdown" id="countdown"></div>
+        <div class="cta">
+        <a class="btn primary" href="#rsvpForm" style="z-index:1; position:relative;">Confirm Attendance</a>
+        <a class="btn ghost" href="#details"style="z-index:1;">View Details</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DETAILS -->
+  <section id="details">
+    <div class="container grid two">
+      <div class="card" data-reveal>
+        <h2 class="section-title">Wedding Details📜</h2>
+        <h3>Dear Friends,</h3>
+        <p class="section-sub">We’re so excited to celebrate with you! Due to our modest, budget conscious wedding, we kindly ask that invitations be for named guests only, and we’re unable to accommodate plus ones. Thank you for your understanding!<P>
+        <p>Please also use our hashtag: 
+        <span style="color: #d2a62c; font-weight: bold;">#itinaDANNAparakayARIES</span></p>
+        <div class="divider"></div>
+        <div class="grid two">
+          <div><h3>Ceremony ⛪</h3><p>2:00 PM at Sacred Heart of Jesus Parish — Church</p></div>
+          <div><h3>Reception 🥂</h3><p>4:00 PM at Emperor Events Place — Glass Hall</p></div>
+          <div><h3>Attire 🎩</h3><p>Semi-formal • Color motif: Lavender, Purple, Gold and Rust Gold</p></div>
+          <div><h3>Gifts 🎁</h3><p>We’re so grateful for your presence it’s the best gift of all! If you’d like to give, a cash gift would help us start our life together, but please know that any gift from the heart means the world to us.</p></div>
+        </div>
+      </div>
+
+      <div class="card" data-reveal>
+        <h2 class="section-title">Location📍</h2>
+        <p class="section-sub"><span style="color: #d2a62c; font-weight: bold;">Sacred Heart of Jesus Parish</p>
+        <div style="overflow:hidden;border-radius:14px">
+          <iframe src="https://www.google.com/maps?q=Sacred+Heart+of+Jesus+Parish+Brookside&output=embed" width="100%" height="300" style="border:0" loading="lazy"></iframe>
+        <h2 class="section-title"></h2>
+        <p class="section-sub"><span style="color: #d2a62c; font-weight: bold;">Emperor Event Center</p>
+        <div style="overflow:hidden;border-radius:14px">
+          <iframe src="https://www.google.com/maps?q=Emperor+Event+Center&output=embed" width="100%" height="300" style="border:0" loading="lazy"></iframe>
+        </div>
+        <p class="notice">There is enough parking space at the church and at the Emperor. If the parking area at the Emperor gets full, guests may also park in front of the venue in an orderly manner. Please arrive 30 minutes early.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container card" data-reveal>
+    <h2 class="section-title">Schedule 🗓️</h2>
+    <div class="grid schedule-grid">
+      <div class="tl-item">
+        <h4>2:00 PM — Ceremony</h4>
+        <p class="notice">Processional & vows</p>
+      </div>
+      <div class="tl-item">
+        <h4>3:00 PM — Guest Arrival</h4>
+        <p class="notice">Registration & refreshments</p>
+      </div>
+      <div class="tl-item">
+        <h4>5:00 PM — Cocktail Hour</h4>
+        <p class="notice">Photos & mingling</p>
+      </div>
+      <div class="tl-item">
+        <h4>6:00 PM — Reception</h4>
+        <p class="notice">Dinner & first dance</p>
+      </div>
+      <div class="tl-item">
+        <h4>9:00 PM — Send-off</h4>
+        <p class="notice">Sparkler exit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Schedule grid layout */
+  .schedule-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .tl-item {
+    background: var(--primary-100);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .tl-item h4 {
+    margin: 0 0 8px;
+    color: var(--primary);
+    font-size: 1.1em;
+  }
+
+  .tl-item p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tl-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  }
+
+  @media (max-width: 600px) {
+    .schedule-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- GALLERY SLIDESHOW -->
+<section id="gallery">
+  <div class="container card" data-reveal>
+    <h2 class="section-title">Gallery 📸</h2>
+    
+    <div class="slideshow-container">
+      <div class="slides-wrapper" id="slidesWrapper">
+        <!-- Cloned last slide (for smooth infinite loop) -->
+        <div class="slide"><img src="https://i.imgur.com/LRTuaXs.jpg" alt="Gallery Image 4"></div>
+        
+        <!-- Original slides -->
+        <div class="slide"><img src="https://i.imgur.com/1G74ElG.jpg" alt="Gallery Image 1"></div>
+        <div class="slide"><img src="https://i.imgur.com/HL3yuuZ.jpg" alt="Gallery Image 2"></div>
+        <div class="slide"><img src="https://i.imgur.com/q0LwMbS.jpg" alt="Gallery Image 3"></div>
+        <div class="slide"><img src="https://i.imgur.com/LRTuaXs.jpg" alt="Gallery Image 4"></div>
+        
+        <!-- Cloned first slide (for smooth infinite loop) -->
+        <div class="slide"><img src="https://i.imgur.com/1G74ElG.jpg" alt="Gallery Image 1"></div>
+      </div>
+
+      <!-- Arrows -->
+      <a class="prev" onclick="moveSlide(-1)">&#10094;</a>
+      <a class="next" onclick="moveSlide(1)">&#10095;</a>
+    </div>
+
+    <!-- Dots -->
+    <div class="dots">
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+      <span class="dot" onclick="goToSlide(3)"></span>
+      <span class="dot" onclick="goToSlide(4)"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.slideshow-container {
+  position: relative;
+  max-width: 500px; /* small and stylish */
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.slides-wrapper {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+/* Arrows */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px 14px;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  user-select: none;
+  background: rgba(0,0,0,0.4);
+  transition: background 0.3s;
+}
+
+.next { right: 10px; }
+.prev { left: 10px; }
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+/* Dots */
+.dots {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
+  background-color: #ccc;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.active, .dot:hover {
+  background-color: var(--primary, #a855f7);
+}
+</style>
+
+<script>
+const slidesWrapper = document.getElementById("slidesWrapper");
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let currentIndex = 1; // Start at first real slide
+let slideInterval;
+const slideCount = slides.length;
+
+function updateSlide() {
+  slidesWrapper.style.transition = "transform 0.8s ease-in-out";
+  slidesWrapper.style.transform = `translateX(${-currentIndex * 100}%)`;
+
+  // Update dots
+  dots.forEach(dot => dot.classList.remove("active"));
+  let dotIndex = currentIndex - 1;
+  if (dotIndex >= dots.length) dotIndex = 0;
+  if (dotIndex < 0) dotIndex = dots.length - 1;
+  dots[dotIndex].classList.add("active");
+}
+
+function moveSlide(step) {
+  currentIndex += step;
+  updateSlide();
+
+  slidesWrapper.addEventListener("transitionend", () => {
+    if (currentIndex === 0) {
+      slidesWrapper.style.transition = "none";
+      currentIndex = slideCount - 2;
+      slidesWrapper.style.transform = `translateX(${-currentIndex * 100}%)`;
+    }
+    if (currentIndex === slideCount - 1) {
+      slidesWrapper.style.transition = "none";
+      currentIndex = 1;
+      slidesWrapper.style.transform = `translateX(${-currentIndex * 100}%)`;
+    }
+  }, { once: true });
+}
+
+function goToSlide(n) {
+  currentIndex = n;
+  updateSlide();
+}
+
+function startAutoSlide() {
+  slideInterval = setInterval(() => moveSlide(1), 5000);
+}
+
+function stopAutoSlide() {
+  clearInterval(slideInterval);
+}
+
+slidesWrapper.style.transform = `translateX(${-currentIndex * 100}%)`;
+updateSlide();
+startAutoSlide();
+</script>
+
+
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-content" id="lightbox-img">
+</div>
+
+<style>
+  /* Gallery grid */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Lightbox overlay */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-content {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  }
+
+  /* Close button */
+  .close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .close:hover {
+    color: #f1f1f1;
+  }
+</style>
+
+<script>
+  const galleryImages = document.querySelectorAll(".gallery img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const closeBtn = document.querySelector(".close");
+
+  galleryImages.forEach(img => {
+    img.addEventListener("click", () => {
+      lightbox.style.display = "flex";
+      lightboxImg.src = img.src;
+    });
+  });
+
+  closeBtn.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+
+  // Close on background click
+  lightbox.addEventListener("click", (e) => {
+    if (e.target !== lightboxImg) {
+      lightbox.style.display = "none";
+    }
+  });
+</script>
+
+
+  <!-- ENTOURAGE -->
+  <section id="entourage">
+    <div class="container card" data-reveal>
+      <h2 class="section-title">Entourage💍</h2>
+      <div class="guests">
+        <div class="column">
+         <h3 style="text-align:left;">Parents of the Groom</h3>
+          <ul>
+          <li>Mr. Jose Ranier Latosa</li>
+          <li>Ms. Ma. Joylyn Villanueva</li>
+          </ul>
+
+          <h3 style="text-align:left;">Parents of the Bride</h3>
+          <ul>
+          <li>Mr. Noel Hesita</li>
+          <li>Mrs. Desiree Hesita</li>
+          </ul>
+
+          <h3 style="text-align:left;">Godparents</h3>
+          <ul>
+            <li>Chef Bruce Lim</li> 
+            <li>Mr. Richard Macabebe</li> 
+            <li>Mr. Justine Manzanares</li> 
+            <li>Mr. Travis Cayer</li> 
+            <li>Mr. Eugene Hernandez</li> 
+            <li>Mr. Danilo Morales</li> 
+            <li>Mr. Emilio Llabores Jr.</li> 
+            <li>Mr. Jolly Balderas</li> 
+            <li>Mr. Daren Suating</li> 
+            <li>Mr. Jojie Agnas</li>
+            <li>━━━━⊱⋆⊰━━━━</li>
+            <li>Ms. Aimee Quintana</li> 
+            <li>Ms. Aieriene Quintana</li> 
+            <li>Mrs. Sugar Wambach</li> 
+            <li>Mrs. Marithes Cayer</li> 
+            <li>Mrs. Elizabeth Vargas</li> 
+            <li>Mrs. Julita Morales</li> 
+            <li>Mrs. Ladylou Bañas</li>
+            <li>Mrs. Linalyn Balderas</li> 
+            <li>Mrs. Emeliza Delos Santos</li> 
+            <li>Mrs. Nely Agnas</li>
+          </ul>
+        </div>
+
+         <div class="column">
+          <h3 style="text-align:left;">Bestman</h3>
+          <ul>
+            <li>Nico Glenn Serenio</li>
+          </ul>
+
+          <h3 style="text-align:left;">Groomsmen</h3>
+          <ul>
+            <li>John Philip Rodriguez</li>
+            <li>Stanley Delgado</li>
+            <li>Kyoji Sasota</li>
+            <li>Alfie Garing</li>
+            <li>Jose Gabriel Latosa</li>
+            <li>Daryll John Hesita</li>           
+          </ul>
+
+          <h3 style="text-align:left;">Maid of Honor</h3>
+          <ul>
+              <li>Alicia Angelica Villanueva</li>
+          </ul>
+
+         <h3 style="text-align:left;">Bridesmaids</h3>
+          <ul>
+            <li>Diane Melissa Latosa</li>
+            <li>Marissa Hecita</li>
+            <li>Disney Nielete Hesita</li>
+            <li>Krizha Erika Romasanta</li>
+            <li>Juwairiah Gumonsang</li>
+           <h3 style="text-align:left;">Secondary Veil Sponsors</h3>
+           <ul>
+              <li>Redem Cadorna</li>
+              <li>Friza Earl Lumabit</li>
+           </ul>
+           <h3 style="text-align:left;">Candle</h3>
+           <ul>
+              <li>Cesar Madriaga Jr.</li>
+              <li>Michelle Nanza</li>
+           </ul>
+           <h3 style="text-align:left;">Cord</h3>
+           <ul>
+              <li>Francis Don Garan</li>
+              <li>Alyssa Legaspi</li>
+           </ul>
+        </div>
+        <div class="column">
+           <h3 style="text-align:left;">Coin Bearer</h3>
+           <ul>
+              <li>John Billy Legazpi Jr.</li>
+           </ul>
+              <h3 style="text-align:left;">Bible Bearer</h3>
+           <ul>
+              <li>Brentluke Bañas</li>
+           </ul>
+              <h3 style="text-align:left;">Ring Bearer</h3>
+           <ul>
+              <li>Rhenier Dizon</li>
+           </ul>
+              <h3 style="text-align:left;">Flower Girls</h3>
+           <ul>
+              <li>Anastasia Songcayawon</li>
+              <li>Charlnettee Solis</li>
+              <li>Noelly Hesita</li>
+           </ul>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- RSVP Form -->
+    <div class="container card" data-reveal>
+      <h2 class="section-title">Attendance📝</h2>
+      <form id="rsvpForm" action="https://formsubmit.co/ariesndanna@gmail.com" method="POST">
+      <!-- Hidden fields for FormSubmit -->
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New RSVP Response!">
+      <input type="hidden" name="_template" value="table">
+      <!-- Redirect to thankyou.html -->
+      <input type="hidden" name="_next" value="https://ariesndanna.gt.tc/thankyou.html">
+
+      <!-- Full Name -->
+      <input type="text" id="fullName" name="name" placeholder="Full Name" required
+         style="width:70%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:1em;margin-bottom:16px;">
+
+       <!-- Attendance Question -->
+      <label for="attendance" style="display:block;font-size:1.1em;margin-bottom:8px;font-weight:bold;">
+       Will you attend?
+      </label>
+      <select id="attendance" name="attendance" required
+          style="width:50%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:1em;margin-bottom:20px;">
+        <option value="" disabled selected>Select an option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+        </select>
+
+      <!-- Submit Button -->
+		  <div style="text-align:left; margin-top:20px;">
+  		  <button type="submit" 
+   		      style="padding:12px 20px;
+          	 border:none;
+          	 border-radius:10px;
+         	   background:#6c63ff;
+         	   color:#fff;
+          	 font-size:1em;
+          	 cursor:pointer;">
+    	        Submit
+  		  </button>
+		  </div>
+		  </form>
+
+      <!-- Message Display -->
+      <p id="rsvpMessage" style="margin-top:10px;font-weight:bold;"></p>
+    </div>
+
+<script>
+  // Guest list
+  const invitedGuests = [
+    "Agnes Hernandez", "Aieriene Quintana", "Aimee Quintana",
+    "Alicia Angelica Villanueva", "Allaine Avedano",
+    "Alfie Garing", "Alyssa Delos Santos", "Alyssa Legaspi",
+    "Annalyn Cerdan", "Angelica Cerdan", "Angelie Pontigon",
+    "Aries Villanueva", "Arjhay Rodulfo", "Arvin Garan",
+    "Beng Norte", "Bert Bañas", "Billy Legaspi", "Bruce Lim",
+    "Camille Peña", "Carlo Delos Santos", "Cesar Madriaga", "Cesar Madriaga Jr",
+    "Charles Dantes", "Charlie Quitiol", "Daisy Blasa", "Danilo Morales",
+    "Danna Villanueva", "Daryll John Hesita", "Desiree Hesita",
+    "Dianne Melissa Latosa", "Disney Nielete Hesita", "Edmark Blasa",
+    "Edwin Blasa", "Eleanor Bitancor", "Elmer Cadag", "Emeliza Delos Santos",
+    "Eugene Hernandez", "Eugene Lumabit", "Francis Garan", "Friza Earl Lumabit",
+    "Gabrielle Calacal", "George Moraleda", "Gerald Latosa", "Gerry Bañas",
+    "Gieorgie Catagatan", "Gifre Songcayawon", "Kyoji Sasota",
+    "Hannah Norte", "Hazel Norte", "Henry Latosa", "Ian Monterola",
+    "JB Rivera", "Jairus Bugho", "Jannica Remot", "Jayrome Bañas",
+    "Jessica Sebanes", "Jesus Hecita", "Joana De Torres", "Jocey Latosa",
+    "Joel Bazar", "Joey Villanueva", "John Philip Rodriguez", "Jolly Balderas",
+    "Joly Garan", "Jojie Agnas", "Jose Gabriel Latosa", "Jose Mari Baraceros",
+    "Jose Ranier Latosa", "Juwairiah Gumonsang", "Justine Hecita",
+    "Justine Manzanares", "Krisha Erika Romasanta", "Krystal Joy Baraceros",
+    "Ladylou Bañas", "Lalaine Dizon", "Lea Gayoso", "Linalyn Balderas",
+    "Ma. Joylyn Villanueva", "Macaria Villanueva", "Marissa Cook",
+    "Marissa Hecita", "Marithes Cayer", "Mark John Villaspin", "Mark Marteja",
+    "Mercedita Latosa", "Merlita Villanueva", "Merlyn Dela Fuente",
+    "Michelle Nanza", "Michelin Yap", "Nazarena Amahan", "Nely Agnas",
+    "Nickolae Jusi", "Nico Glenn Serenio", "Nikka Delos Santos",
+    "Noel Hesita", "Pablo Norte", "Paula Norte", "Ramon Latosa",
+    "Redem Cadorna", "Richard Macabebe", "Ritzelda Alvaran", "Robyrose Fausto",
+    "Roger Hecita", "Ruffa Mae Amahan", "Shela Marie Bitancor",
+    "Shiena Villanueva", "Stanley Delgado", "Sugar Wambach", "Thalia Sarte",
+    "Travis Cayer", "Vj Thornton", "Virgilio Dela Fuente", "Yvonee Orca", 
+    "Arturo Dantes", "Corazon Dantes",
+  ];
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("rsvpForm");
+    const messageEl = document.getElementById("rsvpMessage");
+
+    // Load already submitted names from localStorage (persistent)
+    let submittedGuests = JSON.parse(localStorage.getItem("submittedGuests")) || [];
+
+    form.addEventListener("submit", function (e) {
+      const name = document.getElementById("fullName").value.trim();
+      const attendance = document.getElementById("attendance").value;
+
+      const lowerName = name.toLowerCase();
+      const lowerGuestList = invitedGuests.map(g => g.toLowerCase());
+
+      // Reset message
+      messageEl.textContent = "";
+      messageEl.style.color = "";
+
+      // Empty name check
+      if (!name) {
+        e.preventDefault();
+        messageEl.style.color = "red";
+        messageEl.textContent = "❌ Please enter your full name.";
+        return;
+      }
+
+      // Guest list check
+      if (!lowerGuestList.includes(lowerName)) {
+        e.preventDefault();
+        messageEl.style.color = "red";
+        messageEl.textContent = "❌ Sorry, your name is not on the guest list.";
+        return;
+      }
+
+      // Duplicate check (same session OR different session)
+      if (submittedGuests.includes(lowerName)) {
+        e.preventDefault();
+        messageEl.style.color = "orange";
+        messageEl.textContent = `⚠️ ${name}, you have already submitted your RSVP.`;
+        return;
+      }
+
+      // Save to both memory + localStorage
+      submittedGuests.push(lowerName);
+      localStorage.setItem("submittedGuests", JSON.stringify(submittedGuests));
+
+      messageEl.style.color = "green";
+      messageEl.textContent = `✅ Thank you ${name}! We are recording your RSVP as "${attendance}".`;
+
+      // Allow submission to email service
+    });
+  });
+</script>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Made with love • Aries & Danna • 2025</p>
+    </div>
+  </footer>
+
+  <!-- Music Modal -->
+<div id="musicModal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:#fff; border-radius:18px; padding:24px; text-align:center; max-width:400px; width:90%;">
+    <h2 style="color: #000000;">Welcome to our Wedding Website!</h2>
+    <p style="color: #000000;">Click below to play music 🎶</p>
+    <button id="playMusicBtn" class="btn primary">Play Music</button>
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/Song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Floating Music Control Button -->
+<button id="musicBtn" class="music-btn" style="display:none;">
+  <span class="icon">🎶</span>
+  <span class="label">Play Music</span>
+</button>
+
+<style>
+  .music-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #8b7aa3;   /* lavender tone */
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+  }
+  .music-btn:hover {
+    background: #8e5faa;   /* darker hover */
+    transform: scale(1.05);
+  }
+  .music-btn .icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+</style>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const modal = document.getElementById("musicModal");
+  const playBtn = document.getElementById("playMusicBtn");
+  const controlBtn = document.getElementById("musicBtn");
+  const icon = controlBtn.querySelector(".icon");
+  const label = controlBtn.querySelector(".label");
+
+  // Show modal only the first time
+  window.addEventListener("load", () => {
+    if (!localStorage.getItem("musicModalShown")) {
+      modal.style.display = "flex";  // show modal
+    } else {
+      controlBtn.style.display = "flex"; // just show control button
+    }
+  });
+
+  // First click (modal)
+  playBtn.addEventListener("click", () => {
+    modal.style.display = "none";   // hide modal
+    controlBtn.style.display = "flex"; // show control button
+    music.play();
+    music.muted = false;
+    icon.textContent = "🔇";
+    label.textContent = "Mute Music";
+
+    // Remember that user has already seen modal
+    localStorage.setItem("musicModalShown", "true");
+  });
+
+  // Floating music control
+  controlBtn.addEventListener("click", () => {
+    if (music.paused) {
+      music.play();
+      music.muted = false;
+      icon.textContent = "🔇";
+      label.textContent = "Mute Music";
+    } else if (!music.muted) {
+      music.muted = true;
+      icon.textContent = "🎵";
+      label.textContent = "Unmute";
+    } else {
+      music.muted = false;
+      icon.textContent = "🔇";
+      label.textContent = "Mute Music";
+    }
+  });
+</script>
+
+  <script>
+    // Burger Menu
+    function toggleMenu() { document.getElementById("navMenu").classList.toggle("show"); }
+    function closeMenu() { document.getElementById("navMenu").classList.remove("show"); }
+
+    // Reveal Animation
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Music Modal
+    window.addEventListener('load', () => { setTimeout(()=>{ document.getElementById('musicModal').style.display='flex'; },1000); });
+    document.getElementById('playMusicBtn').addEventListener('click', () => {
+      document.getElementById('weddingAudio').play().catch(e=>console.log("Autoplay blocked"));
+      document.getElementById('musicModal').style.display='none';
+    });
+    document.getElementById('musicModal').addEventListener('click', e => {
+      if(e.target===document.getElementById('musicModal')) document.getElementById('musicModal').style.display='none';
+    });
+
+    // Countdown
+    const target = new Date('2026-01-10T14:00:00+08:00').getTime();
+    const cd = document.getElementById('countdown');
+    function tick() {
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      cd.innerHTML = `<div class="box"><div class="num">${d}</div><div>Days</div></div>
+      <div class="box"><div class="num">${h}</div><div>Hrs</div></div>
+      <div class="box"><div class="num">${m}</div><div>Min</div></div>
+      <div class="box"><div class="num">${s}</div><div>Sec</div></div>`;
+    }
+    tick(); setInterval(tick,1000);
+
+    // Dark Mode Toggle
+    const toggleBtn = document.getElementById('darkModeToggle');
+    const body = document.body;
+    if(localStorage.getItem('darkMode')==='true'){ body.classList.add('dark-mode'); toggleBtn.textContent='☀️ Light Mode'; }
+    toggleBtn.addEventListener('click', ()=>{
+      body.classList.toggle('dark-mode');
+      const isDark = body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      toggleBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+  </script>
+</body>
+</html>
